@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Série RH · Guide d’installation</title>
+<link rel="stylesheet" href="aide.css">
+</head>
+<body>
+<header><div><strong>Série RH</strong><a href="../serie-rh.html">Ouvrir l’outil</a><a href="guide-utilisateur.html">Guide utilisateur</a></div></header>
+<main>
+<h1>Guide d’installation</h1>
+<p class="court">Il n’y a rien à installer : vous copiez un dossier sur votre PC, puis vous ouvrez un fichier. Comptez deux minutes.</p>
+
+<h2>Ce qu’il vous faut</h2>
+<ul>
+  <li>un PC sous Windows ;</li>
+  <li>Google Chrome ou Microsoft Edge, dans une version récente ;</li>
+  <li>Word et Excel, ou un équivalent, pour préparer vos fichiers et ouvrir les documents ;</li>
+  <li>le fichier <code>serie-rh.zip</code> qui vous a été transmis.</li>
+</ul>
+<p>Vous n’avez besoin ni d’un compte, ni des droits d’administrateur, ni d’une connexion à Internet.</p>
+
+<h2>Mettre l’outil en place</h2>
+<ol>
+  <li><strong>Enregistrez</strong> <code>serie-rh.zip</code> sur votre PC, par exemple dans Documents.</li>
+  <li><strong>Extrayez-le :</strong> clic droit sur le fichier, « Extraire tout… », puis « Extraire ».</li>
+  <li><strong>Ouvrez le dossier obtenu</strong> et double-cliquez sur <code>serie-rh.html</code>.</li>
+  <li>L’outil s’ouvre dans votre navigateur. <strong>Lisez les réserves</strong>, cochez la case, puis cliquez sur « Commencer ».</li>
+</ol>
+<img src="images/reserves.png" alt="Écran « Avant de commencer » : les réserves, la case d’acceptation et le bouton Commencer">
+<p class="attention"><strong>N’ouvrez pas l’outil depuis l’intérieur du fichier ZIP.</strong> Extrayez-le d’abord, sinon les guides ne s’ouvriront pas. Gardez aussi ensemble le fichier <code>serie-rh.html</code> et le dossier <code>aide</code>.</p>
+
+<h2>Choisir le navigateur</h2>
+<p>Si un autre navigateur s’ouvre, faites un clic droit sur <code>serie-rh.html</code>, puis « Ouvrir avec » et choisissez Google Chrome ou Microsoft Edge.</p>
+
+<h2>Créer un raccourci sur le bureau</h2>
+<ol>
+  <li>Clic droit sur <code>serie-rh.html</code>.</li>
+  <li>Sous Windows 11, cliquez d’abord sur « Afficher d’autres options ».</li>
+  <li>Choisissez « Envoyer vers », puis « Bureau (créer un raccourci) ».</li>
+</ol>
+<p>Ne déplacez plus le dossier ensuite : le raccourci ne le retrouverait pas.</p>
+
+<h2>Vérifier que tout fonctionne</h2>
+<p>Après avoir accepté les réserves, cliquez sur « Essayer avec un exemple ». Vous devez voir la liste des repères d’un avenant fictif, déjà reliés aux colonnes d’une liste fictive. Seul <code>{Signataire}</code> reste à compléter.</p>
+<p>Le dossier <code>exemples</code> contient ces fichiers, ainsi qu’un modèle d’attestation. Ouvrez-les dans Word et Excel pour voir comment écrire les vôtres.</p>
+
+<h2>Mettre à jour ou supprimer</h2>
+<ul>
+  <li><strong>Mettre à jour :</strong> remplacez l’ancien dossier par le nouveau. Rangez vos modèles et vos listes ailleurs que dans ce dossier.</li>
+  <li><strong>Supprimer :</strong> supprimez le dossier et le raccourci. L’outil n’enregistre rien d’autre, à part les fichiers que vous avez téléchargés.</li>
+</ul>
+
+<h2>En cas de problème</h2>
+<table>
+<thead><tr><th>Ce que vous voyez</th><th>Ce qu’il faut faire</th></tr></thead>
+<tbody>
+<tr><td>La page reste blanche</td><td>Ouvrez-la avec une version récente de Chrome ou d’Edge. Si rien ne change, votre entreprise bloque peut-être ce type de fichier : voyez avec votre service informatique.</td></tr>
+<tr><td>« Fichier introuvable » en ouvrant un guide</td><td>Le dossier <code>aide</code> n’est plus à côté de l’outil. Extrayez de nouveau le ZIP.</td></tr>
+<tr><td>Le bouton « Commencer » est grisé</td><td>Cochez d’abord « J’ai lu ces réserves et je les accepte ».</td></tr>
+<tr><td>L’acceptation est redemandée</td><td>C’est normal : elle l’est à chaque ouverture, car l’outil ne garde rien en mémoire.</td></tr>
+</tbody>
+</table>
+
+<h2>Pour votre service informatique</h2>
+<ul>
+  <li>L’outil est une page HTML autonome : ni programme, ni service, ni extension, ni écriture dans le registre.</li>
+  <li>Le traitement se fait dans le navigateur. Une règle de sécurité inscrite dans la page (<code>connect-src 'none'</code>) lui interdit de se connecter à un serveur.</li>
+  <li>Elle n’utilise ni cookie ni stockage local. Seuls les fichiers téléchargés par l’utilisateur sont écrits sur le disque.</li>
+  <li>Le dossier peut être placé sur un partage réseau en lecture seule.</li>
+</ul>
+<p>Étape suivante : le <a href="guide-utilisateur.html">guide utilisateur</a>.</p>
+</main>
+</body>
+</html>

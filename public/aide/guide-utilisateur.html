@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Série RH · Guide utilisateur</title>
+<link rel="stylesheet" href="aide.css">
+</head>
+<body>
+<header><div><strong>Série RH</strong><a href="../serie-rh.html">Ouvrir l’outil</a><a href="guide-installation.html">Guide d’installation</a></div></header>
+<main>
+<h1>Guide utilisateur</h1>
+<p class="court">Série RH remplit votre modèle Word avec votre liste Excel et crée un document par salarié : avenants, attestations, courriers. Votre logo et votre mise en page sont conservés.</p>
+<p><strong>Dans ce guide :</strong> <a href="#reserves">réserves</a> · <a href="#modele">préparer le modèle</a> · <a href="#liste">préparer la liste</a> · <a href="#etapes">les quatre étapes</a> · <a href="#formats">dates et montants</a> · <a href="#alertes">comprendre les alertes</a> · <a href="#questions">questions fréquentes</a></p>
+
+<h2 id="reserves">Réserves et responsabilité</h2>
+<p>Ces réserves s’affichent à chaque ouverture. L’outil ne peut pas être utilisé tant que vous ne les avez pas acceptées.</p>
+<ul>
+  <li><strong>Relisez chaque document avant de le signer ou de l’envoyer.</strong> L’outil recopie votre liste : une erreur dans Excel devient une erreur dans le document.</li>
+  <li><strong>Vous répondez du contenu de vos modèles.</strong> L’outil ne vérifie ni les clauses, ni les mentions obligatoires, ni votre convention collective.</li>
+  <li><strong>Les documents contiennent des données personnelles.</strong> Il vous revient de les ranger, de les transmettre et de les supprimer dans le respect du RGPD.</li>
+  <li><strong>L’outil ne donne pas de conseil juridique.</strong> Les modèles fournis sont fictifs et servent seulement à l’essai. En cas de doute, demandez à un juriste.</li>
+</ul>
+<h3>Limite de responsabilité</h3>
+<p>Série RH est un outil gratuit, fourni en l’état et sans garantie. Il est utilisé sous la seule responsabilité de son utilisateur. Dans les limites permises par la loi, Xavier Massy ne pourra en aucun cas être tenu responsable d’une erreur générée par cet outil, ni de ses conséquences : donnée absente ou inexacte, document incomplet, document remis à la mauvaise personne, clause inadaptée, perte ou divulgation de données.</p>
+
+<h2 id="modele">Préparer le modèle Word</h2>
+<ol>
+  <li>Ouvrez votre document habituel dans Word, avec son logo et sa mise en page.</li>
+  <li>Remplacez chaque information variable par un <strong>repère</strong> : son nom entre accolades.</li>
+  <li>Enregistrez-le au format « Document Word (.docx) ».</li>
+</ol>
+<table>
+<thead><tr><th>Dans votre modèle</th><th>Dans le document</th></tr></thead>
+<tbody>
+<tr><td>et {Civilité} {Prénom} {Nom},</td><td>et Mme Alice Morel,</td></tr>
+<tr><td>À compter du {Date d’effet},</td><td>À compter du 1er février 2027,</td></tr>
+<tr><td>Salaire brut mensuel : {Nouveau salaire}</td><td>Salaire brut mensuel : 2 850,00 €</td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>Les accolades</strong> s’écrivent avec <code>Alt Gr</code> + <code>4</code> et <code>Alt Gr</code> + <code>=</code> sur un clavier français.</li>
+  <li><strong>La mise en forme du repère est gardée.</strong> Mettez <code>{Nom}</code> en gras, et le nom sera en gras.</li>
+  <li><strong>N’écrivez pas « € » après un montant :</strong> l’outil l’ajoute.</li>
+  <li>Les repères fonctionnent aussi dans les tableaux, les en-têtes et les pieds de page.</li>
+</ul>
+
+<h2 id="liste">Préparer la liste Excel</h2>
+<ul>
+  <li>Une ligne de titres, puis <strong>une ligne par document</strong>.</li>
+  <li>Donnez aux colonnes le même nom qu’aux repères : l’outil les reliera seul. Les accents et les majuscules ne comptent pas.</li>
+  <li>Les lignes vides et les lignes « Total » sont ignorées.</li>
+  <li><strong>Attention aux filtres Excel :</strong> une ligne masquée par un filtre est quand même lue. Décochez-la à l’étape 3.</li>
+</ul>
+
+<h2 id="etapes">Les quatre étapes</h2>
+<h3>1. Déposer</h3>
+<p>Choisissez votre modèle, puis votre liste. Pour découvrir l’outil, cliquez sur « Essayer avec un exemple ».</p>
+<img src="images/deposer.png" alt="Étape Déposer : un cadre pour le modèle Word, un autre pour la liste de salariés">
+<h3>2. Associer</h3>
+<p>Vérifiez que chaque repère est relié à la bonne colonne ; la dernière colonne montre un exemple. Pour une information commune à tous, comme le signataire ou la date du jour, choisissez « Même texte pour tous » et écrivez-la.</p>
+<img src="images/associer.png" alt="Étape Associer : chaque repère du modèle, sa colonne, son format et un exemple">
+<h3>3. Vérifier</h3>
+<p>Cliquez sur un nom pour lire son document ; les valeurs insérées sont surlignées. Avant une grande série, cliquez sur « Télécharger ce document seul » et contrôlez la mise en page dans Word.</p>
+<img src="images/verifier.png" alt="Étape Vérifier : la liste des salariés à gauche, le texte du document à droite">
+<h3>4. Télécharger</h3>
+<p>Choisissez le nom des fichiers, par exemple <code>Avenant_{Nom}_{Prénom}</code>, puis téléchargez <code>documents.zip</code>. Faites un clic droit dessus et choisissez « Extraire tout… » pour retrouver un document Word par salarié.</p>
+<img src="images/telecharger.png" alt="Étape Télécharger : le nom des fichiers et le bouton de téléchargement">
+
+<h2 id="formats">Dates et montants</h2>
+<table>
+<thead><tr><th>Format</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td>Date longue</td><td>1er février 2027</td></tr>
+<tr><td>Date courte</td><td>01/02/2027</td></tr>
+<tr><td>Montant en euros</td><td>2 850,00 €</td></tr>
+<tr><td>Nombre</td><td>2 850</td></tr>
+<tr><td>Texte</td><td>La valeur telle quelle</td></tr>
+</tbody>
+</table>
+<p><strong>Pourcentages :</strong> Excel enregistre 80 % sous la forme 0,8, et c’est ce que l’outil écrira. Saisissez plutôt « 80 % » comme du texte, en tapant une apostrophe devant.</p>
+
+<h2 id="alertes">Comprendre les alertes</h2>
+<table>
+<thead><tr><th>Alerte</th><th>Ce que vous pouvez faire</th></tr></thead>
+<tbody>
+<tr><td>À décider</td><td>Aucune colonne ne porte ce nom, ou deux le portent. Choisissez la bonne.</td></tr>
+<tr><td>Manque : …</td><td>La cellule est vide. La personne est écartée : complétez votre liste et déposez-la de nouveau. Si vous cochez la ligne, l’emplacement restera vide.</td></tr>
+<tr><td>Manque : … (illisible)</td><td>La cellule ne correspond pas au format choisi, par exemple « à confirmer » à la place d’un salaire.</td></tr>
+<tr><td>Accolade isolée</td><td>Un repère est mal fermé dans le modèle. Corrigez-le dans Word.</td></tr>
+<tr><td>Modifications suivies, commentaires</td><td>Ils apparaîtraient dans tous les documents. Acceptez ou supprimez-les dans Word, onglet Révision.</td></tr>
+<tr><td>Champs de publipostage</td><td>L’outil ne remplit pas les champs « Nom » insérés par le publipostage de Word. Remplacez-les par des repères.</td></tr>
+</tbody>
+</table>
+
+<h2 id="questions">Questions fréquentes</h2>
+<h3>Mes données partent-elles sur Internet ?</h3>
+<p>Non. Le traitement se fait dans votre navigateur, et la page n’a pas le droit de se connecter à un serveur.</p>
+<h3>Puis-je obtenir des PDF ?</h3>
+<p>Pas directement. Ouvrez le document dans Word, puis « Enregistrer sous » et choisissez PDF.</p>
+<h3>Comment gérer « né » ou « née » ?</h3>
+<p>Ajoutez une colonne à votre liste, par exemple « Accord », avec « né » ou « née » selon la personne, et écrivez <code>{Accord}</code> dans le modèle.</p>
+<h3>Pourquoi mes choix disparaissent-ils quand je ferme la page ?</h3>
+<p>L’outil ne garde rien en mémoire. Avec des colonnes nommées comme vos repères, tout se relie seul la fois suivante.</p>
+
+<h2>Avant d’envoyer : quatre vérifications</h2>
+<ol>
+  <li>J’ai ouvert et relu chaque document.</li>
+  <li>Aucune accolade ni aucun emplacement vide ne reste.</li>
+  <li>Le nom du fichier correspond bien à la personne nommée dans le document.</li>
+  <li>Les documents sont rangés dans un dossier à accès limité.</li>
+</ol>
+</main>
+</body>
+</html>
