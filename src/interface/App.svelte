@@ -2,7 +2,8 @@
   import {Zip,ZipPassThrough} from 'fflate'
   import lire from 'read-excel-file/universal-single-thread'
   import {apercu,cle,ErreurModele,ouvrirModele,produire,type Modele} from '../moteur/word.ts'
-  import {associer,csv,documents,formats,motifInvalide,nomsFichiers,proposerFormat,table,vide,type Lien,type Source,type Table,type Valeur} from '../moteur/liste.ts'
+  import {completer} from '../moteur/excel.ts'
+  import {associer,csv,documents,formats,motifInvalide,nomsFichiers,proposerFormat,table,vide,type Lien,type Source,type Table,type Document,type Valeur} from '../moteur/liste.ts'
   import avenant from '../../exemples/modele-avenant-fictif.docx'
   import liste from '../../exemples/liste-salaries-fictifs.xlsx'
 
@@ -15,10 +16,12 @@
   let sources=$state.raw<Source[]>([]), nomListe=$state(''), feuille=$state(0)
   let t=$state.raw<Table|null>(null)
   let liens=$state<Lien[]>([])
-  // Choix explicites de l'utilisateur ; sinon une ligne est retenue quand elle est complète.
+  // Choix explicites de l'utilisateur ; sinon une ligne est retenue quand elle est complète et visible dans Excel.
   let choix=$state<Record<number,boolean>>({})
   let docs=$derived(t?documents(t,liens):[])
-  let retenus=$derived(docs.filter(d=>choix[d.index]??!d.manques.length))
+  const retenu=(d:Document)=>choix[d.index]??(!d.manques.length&&!d.masquee)
+  let retenus=$derived(docs.filter(retenu))
+  let masquees=$derived(docs.filter(d=>d.masquee).length)
   let forces=$derived(retenus.filter(d=>d.manques.length).length)
   let aFaire=$derived(liens.filter(l=>l.colonne===-1||l.colonne===-2&&!l.fixe.trim()))
   let motifFaux=$derived(t?motifInvalide(motif,t,liens):[])
@@ -62,7 +65,7 @@
       const octets=await fichier.arrayBuffer()
       if(quoi==='modele')chargerModele(new Uint8Array(octets),fichier.name)
       else if(/\.csv$/i.test(fichier.name))chargerListe([{sheet:'Données',data:csv(octets)}],fichier.name)
-      else if(/\.xlsx$/i.test(fichier.name))chargerListe(await lire(octets) as Source[],fichier.name)
+      else if(/\.xlsx$/i.test(fichier.name))chargerListe(completer(new Uint8Array(octets),await lire(octets) as Source[]),fichier.name)
       else throw Error()
     }catch(e){
       erreur=e instanceof ErreurModele?e.message:quoi==='modele'?'Modèle illisible. Enregistrez-le de nouveau en .docx depuis Word.':'Liste illisible, vide ou protégée. Ouvrez-la dans Excel et enregistrez-la en .xlsx sans mot de passe, avec une ligne de titres suivie de vos salariés.'
@@ -71,7 +74,7 @@
   const octets=(b64:string)=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0))
   async function exemple(){
     chargerModele(octets(avenant),'Avenant fictif.docx')
-    chargerListe(await lire(octets(liste).buffer) as Source[],'liste-salaries-fictifs.xlsx')
+    chargerListe(completer(octets(liste),await lire(octets(liste).buffer) as Source[]),'liste-salaries-fictifs.xlsx')
     aller(1)
   }
   function telecharger(blob:Blob,nom:string){
@@ -176,14 +179,14 @@
     {:else if modele&&t&&etape===2}
       <h1>Vérifiez les documents</h1>
       {#if modele.alertes.length}<div class="attention"><strong>À corriger dans votre modèle</strong>{#each modele.alertes as a}<p>{a}</p>{/each}</div>{/if}
-      <p>{retenus.length} document{retenus.length>1?'s':''} à créer sur {docs.length} ligne{docs.length>1?'s':''}. Les lignes incomplètes sont écartées : complétez votre liste, ou cochez-les pour laisser l’emplacement vide.</p>
+      <p>{retenus.length} document{retenus.length>1?'s':''} à créer sur {docs.length} ligne{docs.length>1?'s':''}. Les lignes incomplètes sont écartées : complétez votre liste, ou cochez-les pour laisser l’emplacement vide.{#if masquees}{' '}{masquees>1?`${masquees} lignes masquées dans Excel sont aussi écartées : cochez celles que vous voulez créer.`:'Une ligne masquée dans Excel est aussi écartée : cochez-la si vous voulez la créer.'}{/if}</p>
       <div class="colonnes">
         <div class="personnes"><table><thead><tr><th>Créer</th><th>Salarié</th><th>À savoir</th></tr></thead><tbody>
           {#each docs as d}
             <tr class={{choisi:d.index===choisi}}>
-              <td><input type="checkbox" aria-label={'Créer le document de '+personne(d.index)} checked={choix[d.index]??!d.manques.length} onchange={e=>{choix[d.index]=e.currentTarget.checked;confirme=false}}/></td>
+              <td><input type="checkbox" aria-label={'Créer le document de '+personne(d.index)} checked={retenu(d)} onchange={e=>{choix[d.index]=e.currentTarget.checked;confirme=false}}/></td>
               <td><button class="nom" aria-pressed={d.index===choisi} onclick={()=>choisi=d.index}>{personne(d.index)}</button></td>
-              <td>{#if d.manques.length}<span class="manque">Manque : {d.manques.join(', ')}</span>{/if}</td>
+              <td>{#if d.manques.length}<span class="manque">Manque : {d.manques.join(', ')}</span>{/if}{#if d.masquee}<span class="manque">Ligne masquée dans Excel</span>{/if}</td>
             </tr>
           {/each}
         </tbody></table></div>

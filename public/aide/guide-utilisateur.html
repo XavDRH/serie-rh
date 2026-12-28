@@ -50,7 +50,7 @@
   <li>Une ligne de titres, puis <strong>une ligne par document</strong>.</li>
   <li>Donnez aux colonnes le même nom qu’aux repères : l’outil les reliera seul. Les accents et les majuscules ne comptent pas.</li>
   <li>Les lignes vides et les lignes « Total » sont ignorées.</li>
-  <li><strong>Attention aux filtres Excel :</strong> une ligne masquée par un filtre est quand même lue. Décochez-la à l’étape 3.</li>
+  <li><strong>Filtres Excel :</strong> une ligne masquée, à la main ou par un filtre, est écartée et signalée à l’étape 3. Cochez-la si vous voulez quand même son document.</li>
 </ul>
 
 <h2 id="etapes">Les quatre étapes</h2>
@@ -75,10 +75,11 @@
 <tr><td>Date courte</td><td>01/02/2027</td></tr>
 <tr><td>Montant en euros</td><td>2 850,00 €</td></tr>
 <tr><td>Nombre</td><td>2 850</td></tr>
+<tr><td>Pourcentage</td><td>80 %</td></tr>
 <tr><td>Texte</td><td>La valeur telle quelle</td></tr>
 </tbody>
 </table>
-<p><strong>Pourcentages :</strong> Excel enregistre 80 % sous la forme 0,8, et c’est ce que l’outil écrira. Saisissez plutôt « 80 % » comme du texte, en tapant une apostrophe devant.</p>
+<p><strong>Pourcentages :</strong> une cellule affichée 80 % dans Excel donne « 80 % ». Si elle affiche seulement 0,8, l’outil ne devine pas : au milieu d’une colonne de pourcentages, il la signale comme illisible. Mettez-la au format Pourcentage dans Excel.</p>
 
 <h2 id="alertes">Comprendre les alertes</h2>
 <table>
@@ -87,6 +88,7 @@
 <tr><td>À décider</td><td>Aucune colonne ne porte ce nom, ou deux le portent. Choisissez la bonne.</td></tr>
 <tr><td>Manque : …</td><td>La cellule est vide. La personne est écartée : complétez votre liste et déposez-la de nouveau. Si vous cochez la ligne, l’emplacement restera vide.</td></tr>
 <tr><td>Manque : … (illisible)</td><td>La cellule ne correspond pas au format choisi, par exemple « à confirmer » à la place d’un salaire.</td></tr>
+<tr><td>Ligne masquée dans Excel</td><td>La personne est écartée, car sa ligne est cachée dans votre liste. Cochez-la pour créer son document.</td></tr>
 <tr><td>Accolade isolée</td><td>Un repère est mal fermé dans le modèle. Corrigez-le dans Word.</td></tr>
 <tr><td>Modifications suivies, commentaires</td><td>Ils apparaîtraient dans tous les documents. Acceptez ou supprimez-les dans Word, onglet Révision.</td></tr>
 <tr><td>Champs de publipostage</td><td>L’outil ne remplit pas les champs « Nom » insérés par le publipostage de Word. Remplacez-les par des repères.</td></tr>

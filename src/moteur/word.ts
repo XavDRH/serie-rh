@@ -7,7 +7,7 @@ type Segment={debut:number, fin:number, texte:string}
 export const cle=(s:string)=>(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\d]+/gu)??[]).join(' ')
 const REPERE=/\{([^{}]{1,100})\}/g
 const entites:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}
-const decoder=(s:string)=>s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi,(tout,hex,dec,nom)=>
+export const decoder=(s:string)=>s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi,(tout,hex,dec,nom)=>
   hex?String.fromCodePoint(parseInt(hex,16)):dec?String.fromCodePoint(+dec):entites[nom]??tout)
 const encoder=(s:string)=>s.replace(/[&<>]/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':'&gt;')
 

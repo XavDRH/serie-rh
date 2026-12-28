@@ -25,7 +25,8 @@ Décisions de l'utilisateur (24/12/2026) : un seul fichier HTML hors ligne pour 
 
 - `.xlsx` ou `.csv`, choix de la feuille et de la ligne d'en-tête, une ligne par document. Lignes vides et lignes de total ignorées.
 - Chaque repère reçoit une colonne ou un texte identique pour tous.
-- Formats : texte, date longue (« 1er février 2027 »), date courte, montant (« 2 850,00 € »), nombre.
+- Formats : texte, date longue (« 1er février 2027 »), date courte, montant (« 2 850,00 € »), nombre, pourcentage (« 80 % », lu d'après le format de la cellule Excel).
+- Ligne masquée dans Excel (à la main ou par un filtre) : écartée et signalée, l'utilisateur peut la cocher.
 - Donnée vide ou illisible : ligne écartée et signalée. L'utilisateur peut la garder ; l'emplacement reste alors vide.
 
 ## Résultat

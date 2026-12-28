@@ -2,12 +2,13 @@ import {cle} from './word.ts'
 
 export type Valeur=string|number|boolean|Date|null
 export type Ligne=Valeur[]
-export type Source={sheet:string,data:Ligne[]}
-export const formats=['Texte','Date longue','Date courte','Montant en euros','Nombre'] as const
+// masquees : lignes de data cachées dans Excel, à la main ou par un filtre.
+export type Source={sheet:string,data:Ligne[],masquees?:Set<number>}
+export const formats=['Texte','Date longue','Date courte','Montant en euros','Nombre','Pourcentage'] as const
 export type Format=typeof formats[number]
 // colonne : -1 = à décider, -2 = même texte pour tous
 export type Lien={cle:string,titre:string,colonne:number,fixe:string,format:Format}
-export type Document={index:number,valeurs:Map<string,string>,manques:string[]}
+export type Document={index:number,valeurs:Map<string,string>,manques:string[],masquee:boolean}
 
 export const vide=(v?:Valeur)=>!String(v??'').trim()
 
@@ -58,6 +59,8 @@ export function date(v?:Valeur){
   const d=new Date(Date.UTC(a!,m!-1,j!))
   return d.getUTCMonth()===m!-1&&d.getUTCDate()===j?d:null
 }
+// Un nombre seul est refusé : 0,8 et 80 peuvent tous deux vouloir dire 80 %.
+const pourcentage=(v?:Valeur)=>/^([+-]?\d+(?:[.,]\d+)?)\s*%$/.exec(String(v??'').trim())?.[1]?.replace('.',',')
 const insecable=(s:string)=>s.replace(/\s/g,'\u00a0')
 
 // null : valeur vide ou illisible dans ce format.
@@ -74,6 +77,10 @@ export function ecrire(v:Valeur|undefined,format:Format):string|null{
     if(n===null)return null
     return insecable(n.toLocaleString('fr-FR',format==='Nombre'?{maximumFractionDigits:10}:{style:'currency',currency:'EUR'}))
   }
+  if(format==='Pourcentage'){
+    const n=pourcentage(v)
+    return n===undefined?null:n+'\u00a0%'
+  }
   if(v instanceof Date)return ecrire(v,'Date courte')
   if(typeof v==='number')return String(+v.toPrecision(15)).replace('.',',')
   if(typeof v==='boolean')return v?'Oui':'Non'
@@ -83,10 +90,10 @@ export function ecrire(v:Valeur|undefined,format:Format):string|null{
 
 export function table(source:Source,entete=Math.max(0,source.data.findIndex(l=>l.filter(v=>!vide(v)).length>1))){
   const titres=source.data[entete]??[]
-  const brutes=source.data.slice(entete+1).filter(l=>l.some(v=>!vide(v)))
-  const lignes=brutes.filter(l=>!/^(total|sous[\s-]*total)\b/i.test(String(l.find(v=>!vide(v))).trim()))
-  const largeur=brutes.reduce((a,l)=>Math.max(a,l.length),titres.length)
-  return {entete,lignes,totaux:brutes.length-lignes.length,
+  const brutes=source.data.map((l,i)=>({l,masquee:!!source.masquees?.has(i)})).slice(entete+1).filter(({l})=>l.some(v=>!vide(v)))
+  const gardees=brutes.filter(({l})=>!/^(total|sous[\s-]*total)\b/i.test(String(l.find(v=>!vide(v))).trim()))
+  const largeur=brutes.reduce((a,{l})=>Math.max(a,l.length),titres.length)
+  return {entete,lignes:gardees.map(x=>x.l),masquees:gardees.map(x=>x.masquee),totaux:brutes.length-gardees.length,
     titres:Array.from({length:largeur},(_,i)=>vide(titres[i])?'':String(titres[i]).replace(/\s+/g,' ').trim())}
 }
 export type Table=ReturnType<typeof table>
@@ -96,6 +103,7 @@ export function proposerFormat(t:Table,i:number):Format{
   // La majorité décide : une cellule « à confirmer » doit être signalée, pas recopiée dans un contrat.
   const majorite=(test:(v:Valeur|undefined)=>boolean)=>vs.filter(test).length*2>vs.length
   if(majorite(v=>!!date(v)))return 'Date longue'
+  if(majorite(v=>pourcentage(v)!==undefined))return 'Pourcentage'
   if(majorite(v=>nombre(v)!==null)&&(/\b(salaire|remuneration|montant|prime|brut|net|indemnite)\b/.test(cle(t.titres[i]!))||majorite(v=>String(v).includes('€'))))return 'Montant en euros'
   return 'Texte'
 }
@@ -114,7 +122,7 @@ export function documents(t:Table,liens:Lien[]):Document[]{
       if(v===null)manques.push(r.titre+(r.colonne>=0&&!vide(l[r.colonne])?' (illisible)':''))
       return [r.cle,v??'']
     }))
-    return {index,valeurs,manques}
+    return {index,valeurs,manques,masquee:t.masquees[index]!}
   })
 }
 

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import {test as it} from 'node:test'
 import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate'
 import {apercu,cle,ouvrirModele,produire} from '../src/moteur/word.ts'
-import {associer,csv,documents,ecrire,motifInvalide,nomsFichiers,table,type Ligne} from '../src/moteur/liste.ts'
+import lire from 'read-excel-file/universal-single-thread'
+import {completer} from '../src/moteur/excel.ts'
+import {associer,csv,documents,ecrire,motifInvalide,nomsFichiers,table,type Ligne,type Source} from '../src/moteur/liste.ts'
 
 const T='application/vnd.openxmlformats-officedocument.wordprocessingml.'
 const docx=(corps:string,entete='')=>zipSync({
@@ -50,6 +52,30 @@ it('refuse les autres formats avec une explication',()=>{
   assert.throws(()=>ouvrirModele(docx(''),'a.doc'),/docx/)
   assert.throws(()=>ouvrirModele(new Uint8Array([1,2]),'a.docx'),/mot de passe/)
   assert.throws(()=>ouvrirModele(zipSync({'a.xml':strToU8('')}),'a.docx'),/habituel/)
+})
+// Classeur minimal : deux lignes vides avant le tableau, styles 1 (0%), 2 (0,0 %), 3 (faux % entre guillemets).
+const classeur=(lignes:string)=>zipSync({
+  '[Content_Types].xml':strToU8('<Types/>'),
+  'xl/workbook.xml':strToU8('<workbook xmlns:r="x"><sheets><sheet name="R&amp;D" sheetId="1" r:id="rId1"/></sheets></workbook>'),
+  'xl/_rels/workbook.xml.rels':strToU8('<Relationships><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'),
+  'xl/styles.xml':strToU8('<styleSheet><numFmts count="2"><numFmt numFmtId="170" formatCode="0.0\\ %"/><numFmt numFmtId="171" formatCode="0&quot;%&quot;"/></numFmts><cellStyleXfs><xf numFmtId="9"/></cellStyleXfs><cellXfs><xf numFmtId="0"/><xf numFmtId="9"/><xf numFmtId="170"/><xf numFmtId="171"/></cellXfs></styleSheet>'),
+  'xl/worksheets/sheet1.xml':strToU8('<worksheet><sheetData>'+lignes+'</sheetData></worksheet>')
+})
+const s=(r:string,x:string)=>`<c r="${r}" t="inlineStr"><is><t>${x}</t></is></c>`
+const c=(r:string,n:number,style=0)=>`<c r="${r}" s="${style}"><v>${n}</v></c>`
+it('lit les pourcentages et les lignes masquées d’Excel, sans décaler les lignes',async()=>{
+  const o=classeur(`<row r="3">${s('B3','Nom')}${s('C3','Temps')}</row><row r="4">${s('B4','Roy')}${c('C4',.8,1)}</row>`+
+    `<row r="5" hidden="1">${s('B5','Petit')}${c('C5',.575,2)}</row><row r="6">${s('B6','Faure')}${c('C6',.8)}</row><row r="7">${s('B7','Noé')}${c('C7',5,3)}</row><row r="8">${s('B8','Lin')}${c('C8',1,1)}</row><row r="9">${s('B9','Zoé')}${c('C9',.07,1)}</row>`)
+  const x=table(completer(o,await lire(o.slice().buffer) as Source[])[0]!)
+  assert.deepEqual(x.lignes.map(l=>l.slice(-2)),[['Roy','80\u00a0%'],['Petit','57,5\u00a0%'],['Faure',.8],['Noé',5],['Lin','100\u00a0%'],['Zoé','7\u00a0%']])
+  assert.deepEqual(x.masquees,[false,true,false,false,false,false])
+  const d=documents(x,associer([{cle:'temps',titre:'Temps'}],x))
+  assert.equal(d[0]!.valeurs.get('temps'),'80\u00a0%')
+  assert.deepEqual(d.map(y=>y.manques.length),[0,0,1,1,0,0])
+  assert.deepEqual(d.map(y=>y.masquee),x.masquees)
+})
+it('refuse un nombre seul dans une colonne de pourcentages',()=>{
+  assert.deepEqual([ecrire('80%','Pourcentage'),ecrire('62.5 %','Pourcentage'),ecrire(.8,'Pourcentage'),ecrire('80','Pourcentage')],['80\u00a0%','62,5\u00a0%',null,null])
 })
 it('écrit dates, montants et nombres à la française',()=>{
   const d=new Date(Date.UTC(2027,1,1))
