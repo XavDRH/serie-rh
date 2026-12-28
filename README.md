@@ -22,6 +22,10 @@ Le bouton vert « Code » de GitHub donne les sources, pas l'outil prêt à l'em
 - L'outil ne vérifie pas vos clauses et ne donne pas de conseil juridique. Les modèles fournis sont fictifs.
 - L'outil est fourni en l'état et sans garantie. Les réserves complètes s'affichent à chaque ouverture et figurent dans le guide.
 
+## Licence
+
+Série RH est sous [licence MIT](LICENSE) : vous pouvez l'utiliser, le modifier et le rediffuser en conservant la mention de licence.
+
 ## Pour les développeurs
 
 `npm install`, puis `npm test`, `npm run types` et `npm run build`. Le résultat est dans `dist/`. La construction (`construire.mjs`) n'utilise aucun composant natif. Les règles sont dans le [cahier des charges](CAHIER-DES-CHARGES.md), et les licences des bibliothèques embarquées dans [LICENCES-TIERS.txt](public/LICENCES-TIERS.txt).

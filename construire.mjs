@@ -1,6 +1,6 @@
 // Construction sans composant natif : Smart App Control bloque celui de Vite sur ce PC.
 import {createHash} from 'node:crypto'
-import {cpSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {copyFileSync,cpSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
 import {rollup} from '@rollup/wasm-node'
 import resolve from '@rollup/plugin-node-resolve'
@@ -43,5 +43,6 @@ const html=`<!doctype html>
 mkdirSync('dist',{recursive:true}) // jamais de suppression : la synchronisation du PC crée des doublons
 cpSync('public','dist',{recursive:true})
 cpSync('exemples','dist/exemples',{recursive:true})
+copyFileSync('LICENSE','dist/LICENCE.txt')
 writeFileSync('dist/serie-rh.html',html)
 console.log('dist/serie-rh.html',Math.round(html.length/1024)+' Ko')
