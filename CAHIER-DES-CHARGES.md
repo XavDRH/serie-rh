@@ -1,4 +1,4 @@
-# Série RH (nom provisoire) : cahier des charges v1
+# Série RH : cahier des charges v1
 
 ## But
 
